@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gallery - GML</title>
+
+  <!-- Existing CSS -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="gallery.css">
+</head>
+
+<body>
+
+<header>
+  <div class="container nav-bar">
+    <div class="brand">
+      <img src="./images/gml-logo.png" alt="GML Logo" class="logo-img">
+      <h1>Grid Modernization Lab</h1>
+    </div>
+<nav>
+  <button class="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+
+  <div id="main-nav">
+    <a href="index.html">Home</a>
+    <a href="lab-info.html">Lab Info</a>
+    <a href="people.html">People</a>
+    <a href="research.html">Research</a>
+    <a href="events.html">Events</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <button id="theme-toggle" title="Toggle Dark Mode">🌙</button>
+</nav>
+
+  </div>
+</header>
+
+<main class="container">
+  <div class="card">
+    <h2>Gallery</h2>
+    <p>Photos and media from GML activities and collaborations.</p>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item" onclick="openLightbox(0)">
+      <img src="images/slide3.png" alt="Slide 3">
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(1)">
+      <img src="images/people/Petr-Korba.jpeg" alt="Petr Korba">
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(2)">
+      <img src="images/gallery/objectives2.png" alt="Objectives">
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(3)">
+      <img src="images/gallery/scope.png" alt="Scope">
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(4)">
+      <img src="images/people/Francisco-Jurado.jpg" alt="Francisco Jurado">
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(5)">
+      <img src="images/TeamOrg.png" alt="Team Org">
+    </div>
+
+    <div class="gallery-item" onclick="openLightbox(6)">
+      <img src="images/scope.png" alt="Scope 2">
+    </div>
+  </div>
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <span class="close" onclick="closeLightbox()">×</span>
+  <span class="nav prev" onclick="changeImage(-1)">❮</span>
+  <span class="nav next" onclick="changeImage(1)">❯</span>
+  <img id="lightbox-img" src="" alt="Expanded view">
+</div>
+
+<script>
+/* =========================
+   LIGHTBOX LOGIC
+========================= */
+const images = [
+  "images/slide3.png",
+  "images/people/Petr-Korba.jpeg",
+  "images/gallery/objectives2.png",
+  "images/gallery/scope.png",
+  "images/people/Francisco-Jurado.jpg",
+  "images/TeamOrg.png",
+  "images/scope.png"
+];
+
+let currentIndex = 0;
+
+function openLightbox(index) {
+  currentIndex = index;
+  document.getElementById("lightbox-img").src = images[index];
+  document.getElementById("lightbox").classList.add("active");
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("active");
+}
+
+function changeImage(direction) {
+  currentIndex += direction;
+  if (currentIndex < 0) currentIndex = images.length - 1;
+  if (currentIndex >= images.length) currentIndex = 0;
+  document.getElementById("lightbox-img").src = images[currentIndex];
+}
+
+// Close when clicking outside image
+document.getElementById("lightbox").addEventListener("click", e => {
+  if (e.target.id === "lightbox") closeLightbox();
+});
+
+// ESC key close
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeLightbox();
+});
+
+/* =========================
+   DARK MODE (SAFE)
+========================= */
+const themeToggle = document.getElementById("theme-toggle");
+
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark-mode");
+  themeToggle.textContent = "☀️";
+}
+
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+  const isDark = document.body.classList.contains("dark-mode");
+  themeToggle.textContent = isDark ? "☀️" : "🌙";
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+});
+</script>
+
+</body>
+</html>

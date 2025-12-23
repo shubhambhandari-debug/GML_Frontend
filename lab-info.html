@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GML - Lab Information</title>
+  <link rel="stylesheet" href="style1.css">
+  <style>
+    .image-placeholder {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    }
+
+    .image-placeholder img {
+    max-width: 45%;
+    cursor: pointer;
+    transition: transform 0.2s;
+    }
+
+    .image-placeholder img:hover {
+    transform: scale(1.05);
+    }
+
+    /* Lightbox styling */
+    .lightbox {
+    display: none; /* Hidden until opened */
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background: rgba(0,0,0,0.9);
+    }
+
+    .lightbox-content {
+    display: block;
+    margin: 5% auto;
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+
+    .close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <span class="close" onclick="event.stopPropagation(); closeLightbox()">&times;</span>
+  <img class="lightbox-content" id="lightbox-img">
+</div>
+
+<header>
+  <div class="container nav-bar">
+    <div class="brand">
+      <img src="./images/gml-logo.png" alt="GML Logo" class="logo-img">
+      <div>
+        <h1>Grid Modernization Lab</h1>
+      </div>
+    </div>
+    <nav>
+      <button class="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+      <div id="main-nav">
+        <a href="index.html">Home</a>
+        <a href="lab-info.html">Lab Info</a>
+        <a href="people.html">People</a>
+        <a href="research.html">Research</a>
+        <a href="events.html">Events</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button id="theme-toggle" title="Toggle Dark Mode">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+    <section class="description-container">
+        <h2><u>Background</u></h2>
+         <p>The Nepalese power grid is transitioning to a state of surplus generation, eliminating loadshedding and paving the way for the adoption of advanced technologies such as smart grids, digital substations, optical fiber communication for power systems, and phasor measurement units. These advancements aim to make the Integrated Nepal Power System (INPS) stronger, more reliable, and efficient.</p>
+          
+         <p>The Grid Modernization Lab (GML) at Kathmandu University is dedicated to developing state-of-the-art tools and software to enhance the INPS. These tools are designed to be more accurate, computationally efficient, and robust compared to those currently used by the Nepal Electrical Authority (NEA) and Independent Power Producers (IPPs). Our research focuses on critical areas such as energy storage (pumped hydro and others), wide-area monitoring, and control systems, which are vital for the future of INPS. 
+            Additionally, GML collaborates with industry partners to develop technologies that reduce reliance on imported products.</p>
+            <h3><u>Objectives</u></h3>
+            <ul>           
+              <li>Develop tools using cutting-edge techniques to enhance the electric grid.</li>
+              <li>Demonstrate cutting edge technologies for grid enhancement through real world implementations.</li>
+              <li>Serve as a hub for academicians and industrialists in grid modernization.</li>
+</ul> 
+
+        <div class="image-placeholder">
+          <img src="./images/objectives.png" alt="Objectives" onclick="openLightbox(this)">
+          <img src="./images/objectives2.png" alt="Objectives 2" onclick="openLightbox(this)">
+        </div>
+      </section>
+      <section class="description-container">
+        <h2><u>Scope of the Lab</u></h2>
+        <p>This lab aims to conduct research and provide tools to analyze the power system. Furthermore, it also aim to develop technologies that can strengthen the power systems. 
+          Thus, the scope of this project are as follows:</p>
+          <ul>
+            <li>Application of cutting-edge technologies such as artificial intelligence (AI), probability-based methods etc for power systems</li>
+            <li> Special focus on issues in Integrated Nepal Power Systems (INPS).</li>
+          </ul>
+      </section>
+
+      <div class="description-container">
+  <h2><u>Impacts of GML Lab</u></h2>
+  <p>The GML lab aims to have a major impact in two main categories for Community, University, and Industry: Research and Socio-economic condition.</p>
+  <div style="overflow-x: auto;">
+  <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+    <thead>
+      <tr style="background-color: var(--card); color: var(--text-primary);">
+        <th style="padding: 8px; border: 1px solid var(--border-color);">Category</th>
+        <th style="padding: 8px; border: 1px solid var(--border-color);">Community</th>
+        <th style="padding: 8px; border: 1px solid var(--border-color);">University</th>
+        <th style="padding: 8px; border: 1px solid var(--border-color);">Industry</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background-color: var(--card);">
+        <td style="padding: 8px; border: 1px solid var(--border-color); font-weight: bold;">Research</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">
+          <ul style="margin: 0; padding-left: 20px; color: var(--text-primary);">
+            <li>Develop power system solutions for a better, smart and reliable power grid</li>
+            <br><br>
+            <li>Fabrication of technologies which can improve various rural off-grid</li>
+          </ul>
+        </td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">
+          <ul style="margin: 0; padding-left: 20px; color: var(--text-primary);">
+            <li>More hands on training for subjects: EPEG 317: Measurement & Instrumentation, EPEG 315: Power Systems-I, EPEG 318: Power Electronics, EPEG 413: Power Systems-II, MEPE 503: Power System Analysis, MEPE 510: Power System Dynamics and Control</li>
+            <li>Publication of papers in Internationally-reviewed journals and proceedings</li>
+            <li>Training of researchers in the field of power electronics, machine learning, and IOT</li>
+            <li>Develop prototype technologies which can benefit the Nepalese Power System</li>
+          </ul>
+        </td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">
+          <ul style="margin: 0; padding-left: 20px; color: var(--text-primary);">
+            <li>Technology transfer</li>
+             <br>
+            <li>Better cooperation and trust between Industry and University</li>
+          </ul>
+        </td>
+      </tr>
+      <tr style="background-color: var(--card);">
+        <td style="padding: 8px; border: 1px solid var(--border-color); font-weight: bold;">Socio-economic</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">
+          <ul style="margin: 0; padding-left: 20px; color: var(--text-primary);">
+            <li>Increased reliability of electricity</li>
+            <br>
+            <li>Better cooperation and trust between Industry and University</li>
+          </ul>
+        </td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">
+          <ul style="margin: 0; padding-left: 20px; color: var(--text-primary);">
+            <li>Sustainable income due to overhead cost and patent</li>
+            <li>Collaboration between different institutes and university with KU</li>
+            <li>Possible increase in revenue due to locally manufactured product</li>
+          </ul>
+        </td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">
+          <ul style="margin: 0; padding-left: 20px; color: var(--text-primary);">
+             <li>Possible increase in revenue due to locally manufactured product</li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+      <section class="description-container">
+        <h2><u>Development and Sustainability Plan</u></h2>
+        <p>The GML lab will be developed in four stages: Stage I where the important research areas will be narrowed down, 
+          Stage II where the laboratory set-up will be done. Stage III will demonstrate the research and technologies capabilities of the lab followed by 
+          Stage IV where the lab will be advertised in various communication mediums to make it more visible in the power system field. 
+          Finally, different sustainable activities such as allocating certain fund for R&D, collaboration with other universities will be done to make the PSAE lab sustainable
+        </p>
+        <div class="image-placeholder">
+          <img src="./images/scope.png" alt="scope" onclick="openLightbox(this)">
+        </div>
+      </section>
+  </main>
+
+  <footer class="container">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <strong>Grid Modernization Lab — Kathmandu University</strong>
+          <div style="color:var(--muted);margin-top:6px">Designed for presentation and outreach.</div>
+        </div>
+        <div style="text-align:right;color:var(--muted)">© Kathmandu University — 2025</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // for lightbox
+    function openLightbox(img) {
+      let lightbox = document.getElementById("lightbox");
+      let lightboxImg = document.getElementById("lightbox-img");
+      lightbox.style.display = "block";
+      lightboxImg.src = img.src;
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").style.display = "none";
+    }
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const mainNav = document.getElementById('main-nav');
+    if (mobileMenuBtn && mainNav) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mainNav.classList.toggle('active');
+      });
+    }
+
+    // Dark mode toggle and load (full block for persistence)
+    const themeToggle = document.getElementById('theme-toggle');
+    if (themeToggle) {
+      // Toggle functionality
+      themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        if (document.body.classList.contains('dark-mode')) {
+          themeToggle.textContent = '☀️';
+          localStorage.setItem('theme', 'dark');
+        } else {
+          themeToggle.textContent = '🌙';
+          localStorage.setItem('theme', 'light');
+        }
+      });
+
+      // Load saved theme on page load (this ensures persistence)
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      if (savedTheme === 'dark') {
+        document.body.classList.add('dark-mode');
+        themeToggle.textContent = '☀️';
+      }
+    }
+  </script>
+</body>
+</html>

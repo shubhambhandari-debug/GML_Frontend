@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grid Modernization Lab (GML) — Kathmandu University</title>
+  <link rel="stylesheet" href="style1.css">
+    <style>
+    .image-placeholder {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    }
+
+    .image-placeholder img {
+    max-width: 45%;
+    cursor: pointer;
+    transition: transform 0.2s;
+    }
+
+    .image-placeholder img:hover {
+    transform: scale(1.05);
+    }
+
+    /* Lightbox styling */
+    .lightbox {
+    display: none; /* Hidden until opened */
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background: rgba(0,0,0,0.9);
+    }
+
+    .lightbox-content {
+    display: block;
+    margin: 5% auto;
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+
+    .close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    }
+    </style>
+</head>
+<body>
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <span class="close" onclick="event.stopPropagation(); closeLightbox()">&times;</span>
+  <img class="lightbox-content" id="lightbox-img">
+</div>
+<header>
+  <div class="container nav-bar">
+    <div class="brand">
+      <img src="./images/gml-logo.png" alt="GML Logo" class="logo-img">
+      <div>
+        <h1>Grid Modernization Lab</h1>
+      </div>
+    </div>
+    <nav>
+      <button class="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+      <div id="main-nav">
+        <a href="index.html">Home</a>
+        <a href="lab-info.html">Lab Info</a>
+        <a href="people.html">People</a>
+        <a href="research.html">Research</a>
+        <a href="events.html">Events</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button id="theme-toggle" title="Toggle Dark Mode">🌙</button>
+    </nav>
+  </div>
+</header>  
+<main class="container">
+  
+    <div class="description-container">
+      <h2><a href="index.html">Welcome to the Grid Modernization Lab (GML)</a></h2>
+      <p>The Grid Modernization Lab at Kathmandu University focuses on advancing Nepal’s power grid with smart technologies, digital substations, and cutting-edge research in renewable energy integration, AI, and power systems.</p>
+    </div>
+
+   <div class="descriptions" style="display: flex; gap: 20px;">
+  <div class="description-container" style="flex: 1;">
+    <h2><a href="research.html">Research Focus</a></h2>
+    <p>We develop advanced analysis tools, prototypes, and AI applications to strengthen the Integrated Nepal Power System (INPS). Our research spans from modeling and simulation of energy systems to the integration of renewable energy resources and smart grid technologies.</p>
+  </div>
+
+  <div class="description-container" style="flex: 1;">
+    <h2><a href="opportunities.html">Opportunities</a></h2>
+    <p>We provide students and researchers with meaningful opportunities to participate in real-world projects. 
+      Our programs aim to nurture skills in energy systems, AI, and technology development, contributing directly to Nepal’s energy transition.</p>
+  </div>
+</div>
+
+    <div class="description-container">
+      <h2>Team Organization</h2>
+      <p>GML Lab aims to be a pioneer in smart-power system and have a strong team. 
+        It will be headed by the lab leader who will be guided by the Head of Department of Electrical and Electronics Engineering and Dean of School of Engineering, Kathmandu University.
+         The lab will be supported by both the internal faculties of the concerned department as well as by different industrial partners. Furthermore, it will also guided by foreign experts.</p>
+      <div class="image-placeholder">
+          <img src="./images/TeamOrg.png" alt="Objectives" onclick="openLightbox(this)">
+      </div>
+    </div>
+
+    <div class="description-container">
+      <h2><a href="people.html">Our Team</a></h2>
+        <details class="dropdown">
+        <summary>Present Members</summary>
+        <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+      <thead>
+      <tr style="background-color: var(--card); color: var(--text-primary);">
+        <th style="padding: 8px; border: 1px solid var(--border-color);">No.</th>
+        <th style="padding: 8px; border: 1px solid var(--border-color);">Name</th>
+        <th style="padding: 8px; border: 1px solid var(--border-color);">Role</th>
+        <th style="padding: 8px; border: 1px solid var(--border-color);">Affiliation</th>
+        <th style="padding: 8px; border: 1px solid var(--border-color);">Specialization</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style="background-color: var(--card);">
+        <td style="padding: 8px; border: 1px solid var(--border-color);">1</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Dr. Samundra Gurung</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Lead</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Assistant Professor, EEE, Kathmandu University</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Power system analysis & stability</td>
+      </tr>
+      <tr style="background-color: var(--card);">
+        <td style="padding: 8px; border: 1px solid var(--border-color);">2</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Dr. Kamal Chapagain</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Lab Advisor</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Assistant Professor, EEE, Kathmandu University</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">AI for energy</td>
+      </tr>
+      <tr style="background-color: var(--card);">
+        <td style="padding: 8px; border: 1px solid var(--border-color);">3</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Prof. Petr Korba</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Lab Advisor</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Head, Power Systems & Smart Grids, Zurich University of Applied Sciences</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Power Systems & Smart Grids</td>
+      </tr>
+      <tr style="background-color: var(--card);">
+        <td style="padding: 8px; border: 1px solid var(--border-color);">4</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Prof. Dr. Francisco Jurado</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Lab Advisor</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Department of Electrical Engineering, University of Jaen, Linares, Spain</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Power system policy</td>
+      </tr>
+      <tr style="background-color: var(--card);">
+        <td style="padding: 8px; border: 1px solid var(--border-color);">5</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Er. Aashish Shrestha</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Lab Advisor</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Plant Manager, Mailung Khola Hydropower Pvt. Ltd, Baluwatar, Nepal</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Around 12 years of experience in Hydropower</td>
+      </tr>
+      <tr style="background-color: var(--card);">
+        <td style="padding: 8px; border: 1px solid var(--border-color);">6</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Er. Sushil Aryal</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Lab Advisor</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Deputy Manager, NEA</td>
+        <td style="padding: 8px; border: 1px solid var(--border-color);">Around 15 years of experience in power systems</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</details>
+
+      <details class="dropdown">
+        <summary>Past Members</summary>
+        <ul>
+          <li>Mr. Phurba Tshering Sherpa</li>
+          <li>Mr. Nabindra Raj Shrestha</li>
+          <li>Mr. Pratyush Poudel</li>
+          <li>Ms. Jenisha Khulal Magar</li>
+          <li>Ms. Ayushma Bhandari</li>
+          <li>Mr. Abhinash Jha</li>
+          <li>Mr. Anil Poudel</li>
+        </ul>
+      </details>
+    </div>
+  </main>
+
+<div class="card slideshow-container">
+  <h2><a href="gallery.html" style="text-decoration: none; color: inherit;">Lab Highlights</a></h2>
+  <div class="slideshow">
+    <div class="slide">
+      <img src="images/gml-logo.png" alt="Lab Activity 1" />
+    </div>
+    <div class="slide">
+      <img src="images/slide1.png" alt="Lab Activity 2" />
+    </div>
+    <div class="slide">
+      <img src="images/slide3.png" alt="Lab Activity 3" />
+    </div>
+  </div>
+  <button class="prev">&#10094;</button>
+  <button class="next">&#10095;</button>
+</div>
+
+
+
+  <footer class="container">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <strong>Grid Modernization Lab — Kathmandu University</strong>
+          <div style="color:var(--muted);margin-top:6px">Designed for presentation and outreach.</div>
+        </div>
+        <div style="text-align:right;color:var(--muted)">© Kathmandu University — 2025</div>
+      </div>
+    </div>
+  </footer>
+  <script>
+// for lightbox
+  function openLightbox(img) {
+  let lightbox = document.getElementById("lightbox");
+  let lightboxImg = document.getElementById("lightbox-img");
+  lightbox.style.display = "block";
+  lightboxImg.src = img.src;
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").style.display = "none";
+}
+
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+
+function showSlide(index) {
+  slides.forEach(slide => {
+    slide.style.display = 'none';
+  });
+  slides[index].style.display = 'block';
+}
+
+function nextSlide() {
+  currentSlide = (currentSlide + 1) % totalSlides;
+  showSlide(currentSlide);
+}
+
+function prevSlide() {
+  currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+  showSlide(currentSlide);
+}
+
+showSlide(currentSlide);
+
+document.querySelector('.prev').addEventListener('click', prevSlide);
+document.querySelector('.next').addEventListener('click', nextSlide);
+
+setInterval(nextSlide, 3000); 
+
+  // Mobile menu toggle
+  const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+  const mainNav = document.getElementById('main-nav');
+  if (mobileMenuBtn && mainNav) {
+    mobileMenuBtn.addEventListener('click', () => {
+      mainNav.classList.toggle('active');
+    });
+  }
+
+  // Page-specific JS here (e.g., lightbox or slideshow code)...
+
+  // Dark mode toggle and load (full block for persistence)
+  const themeToggle = document.getElementById('theme-toggle');
+  if (themeToggle) {
+    // Toggle functionality
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      if (document.body.classList.contains('dark-mode')) {
+        themeToggle.textContent = '☀️';
+        localStorage.setItem('theme', 'dark');
+      } else {
+        themeToggle.textContent = '🌙';
+        localStorage.setItem('theme', 'light');
+      }
+    });
+
+    // Load saved theme on page load (this ensures persistence)
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    if (savedTheme === 'dark') {
+      document.body.classList.add('dark-mode');
+      themeToggle.textContent = '☀️';
+    }
+  }
+</script>
+</body>
+</html>
